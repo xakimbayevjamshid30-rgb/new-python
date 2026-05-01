@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menyu | Jamshid Restorani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #fca311;
+            --dark-color: #0f172a;
+            --dark-bg: #0f172a;
+            --darker-bg: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            background-color: var(--darker-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.9);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 1.1rem; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .menu-section {
+            padding: 120px 5% 60px;
+            flex: 1;
+        }
+
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 3rem; font-weight: 700; margin-bottom: 15px; color: var(--primary); }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .food-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(15, 23, 42, 0.8);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            border: 1px solid var(--glass-border);
+        }
+
+        .food-info h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .food-info p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; margin-bottom: 20px; flex-grow: 1; }
+
+        .order-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+        }
+
+        .order-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .floating-cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .floating-cart:hover {
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.6);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: white;
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: bold;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-utensils"></i> Jamshid</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy</a></li>
+            <li><a href="menu.html" style="color: var(--primary);">Menyu</a></li>
+            <li><a href="savatcha.html">Savatcha</a></li>
+            <li><a href="bog'lanish.html">Aloqa</a></li>
+        </ul>
+    </nav>
+
+    <section class="menu-section">
+        <div class="section-header">
+            <h2>Kengaytirilgan Menyu</h2>
+            <p style="color: var(--text-muted);">Barcha mazali taomlar bir joyda</p>
+        </div>
+
+        <div class="categories" id="categories">
+            <button class="cat-btn active" data-cat="all">Hammasi</button>
+            <button class="cat-btn" data-cat="milliy">Milliy Taomlar</button>
+            <button class="cat-btn" data-cat="shashlik">Shashliklar</button>
+            <button class="cat-btn" data-cat="shorva">Sho'rvalar</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <div style="text-align:center; grid-column: 1/-1; color: var(--primary);">
+                <i class="fas fa-spinner fa-spin fa-3x"></i>
+                <p class="mt-3">Ma'lumotlar bazasiga ulanmoqda...</p>
+            </div>
+        </div>
+    </section>
+
+    <a href="savatcha.html" class="floating-cart" id="floatingCart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+    </a>
+
+    <footer>
+        <p style="color: var(--text-muted);">&copy; 2026 Jamshid Restorani. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script src="db.js"></script>
+    <script>
+        let cartItems = JSON.parse(localStorage.getItem('myCart')) || [];
+        let allItems = [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartBadge();
+            
+            setTimeout(async () => {
+                try {
+                    await window.DB.init();
+                    allItems = await window.DB.getAll('menu');
+                    renderMenu(allItems);
+                } catch (e) {
+                    console.error(e);
+                }
+            }, 500);
+
+            // Category logic
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    const cat = e.target.dataset.cat;
+                    
+                    if (cat === 'all') {
+                        renderMenu(allItems);
+                    } else {
+                        const filtered = allItems.filter(i => i.category === cat);
+                        renderMenu(filtered);
+                    }
+                });
+            });
+        });
+
+        function renderMenu(items) {
+            const grid = document.getElementById('menuGrid');
+            grid.innerHTML = '';
+            
+            if (items.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">Bu toifada taomlar hozircha yo\'q.</p>';
+                return;
+            }
+
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'food-card';
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='besh.png'">
+                        <div class="price-badge">${item.price.toLocaleString('uz-UZ')} UZS</div>
+                    </div>
+                    <div class="food-info">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc || 'Ajoyib ta\'m va yuqori sifat kafolati.'}</p>
+                        <button class="order-btn" onclick="addToCart('${item.name}', ${item.price})">
+                            <i class="fas fa-cart-plus"></i> Savatga qo'shish
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(name, price) {
+            const existing = cartItems.find(i => i.name === name);
+            if (existing) {
+                existing.quantity++;
+            } else {
+                cartItems.push({ name, price, quantity: 1 });
+            }
+            localStorage.setItem('myCart', JSON.stringify(cartItems));
+            updateCartBadge();
+            
+            const badge = document.getElementById('cartBadge');
+            badge.style.transform = 'scale(1.5)';
+            setTimeout(() => badge.style.transform = 'scale(1)', 200);
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            badge.innerText = cartItems.reduce((acc, item) => acc + item.quantity, 0);
+        }
+    </script>
+</body>
+</html>

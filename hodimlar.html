@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xodimlar - Jamshid Restorani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #fca311;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #334155;
+            background-color: #f1f5f9;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #2c2c2c 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-size: 1.1rem;
+            color: white !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(139, 0, 0, 0.8)), url('https://source.unsplash.com/1600x400/?chef,restaurant');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Team Section Styles */
+        .team-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .team-category {
+            margin-bottom: 70px;
+        }
+
+        .category-title {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+
+        .category-title::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: -3px;
+            left: 0;
+        }
+
+        /* Team Member Cards */
+        .team-member-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid #eee;
+        }
+
+        .team-member-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 280px;
+        }
+
+        .member-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-member-card:hover .member-img {
+            transform: scale(1.05);
+        }
+
+        .member-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .member-content {
+            padding: 25px;
+        }
+
+        .member-name {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .member-position {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .member-position i {
+            font-size: 1rem;
+        }
+
+        .member-experience {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .member-experience i {
+            color: var(--primary-color);
+        }
+
+        .member-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .member-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .skill-badge {
+            background: #f0f0f0;
+            color: #555;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .skill-badge:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .member-contact {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .contact-link {
+            width: 40px;
+            height: 40px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .contact-link:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Chef Specialties */
+        .specialty-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .specialty-item {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .specialty-item:hover {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .specialty-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .specialty-item:hover .specialty-icon {
+            background: var(--secondary-color);
+            transform: rotate(15deg);
+        }
+
+        .specialty-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .specialty-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Team Stats */
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--dark-color) 0%, #2c2c2c 100%);
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-description {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Working Schedule */
+        .schedule-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .schedule-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .schedule-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .schedule-row {
+            display: flex;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-row:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .shift-time {
+            flex: 0 0 150px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .shift-team {
+            flex: 1;
+            color: #555;
+        }
+
+        /* Career Section */
+        .career-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .career-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .career-card:hover {
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .career-title {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .career-requirements {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .apply-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .apply-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Back to Home Button */
+        .back-to-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .back-to-home:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        /* Modal Styles */
+        .team-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .team-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            border: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .team-member-card {
+                margin-bottom: 20px;
+            }
+            
+            .member-img-container {
+                height: 250px;
+            }
+            
+            .stat-item {
+                margin-bottom: 30px;
+            }
+            
+            .schedule-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .shift-time {
+                flex: none;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Jamshid Restorani
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="buyurtma.html">Buyurtmalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menyu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="hodimlar.html">Xodimlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mahsulotlar.html">Mahsulotlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bog'lanish.html">Bog'lanish</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Bizning Jamoa</h1>
+            <p class="lead">Professional oshpazlar va mehmondo'st xodimlar</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title">Bizning Mutaxassislarimiz</h2>
+                <p class="lead">Har bir xodim o'z sohasining mutaxassisi. Bizning jamoa uzluksiz o'qish va o'sishga intiladi.</p>
+            </div>
+        </div>
+
+        <!-- Chefs Section -->
+        <div class="team-category">
+            <h3 class="category-title"><i class="fas fa-hat-chef me-2"></i>Oshpazlar</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="chef1">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?chef,asian" alt="Bosh Oshpaz" class="member-img">
+                            <span class="member-badge">Bosh Oshpaz</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Jamshid Karimov</h4>
+                            <div class="member-position">
+                                <i class="fas fa-hat-chef"></i> Bosh Oshpaz
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 15 yillik tajriba
+                            </div>
+                            <p class="member-description">An'anaviy o'zbek oshxonasining ustasi. Turkiya va O'zbekistonda o'qigan, xalqaro konkurslar g'olibi.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">O'zbek taomlari</span>
+                                <span class="skill-badge">Grill taomlar</span>
+                                <span class="skill-badge">Ziravorlar</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="chef2">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?chef,woman" alt="Sous Oshpaz" class="member-img">
+                            <span class="member-badge">Sous Oshpaz</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Dilnoza Xasanova</h4>
+                            <div class="member-position">
+                                <i class="fas fa-utensils"></i> Sous Oshpaz
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 8 yillik tajriba
+                            </div>
+                            <p class="member-description">Yevropa va Osiyo oshxonalari mutaxassisi. Fransiyada tahsil olgan, desert va salatlar bo'yicha mutaxassis.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Yevropa taomlari</span>
+                                <span class="skill-badge">Desertlar</span>
+                                <span class="skill-badge">Salatlar</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="chef3">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?grill,chef" alt="Grill Ustasi" class="member-img">
+                            <span class="member-badge">Grill Ustasi</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Rashid Tursunov</h4>
+                            <div class="member-position">
+                                <i class="fas fa-fire"></i> Grill Ustasi
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 12 yillik tajriba
+                            </div>
+                            <p class="member-description">Shashlik va grill taomlar bo'yicha mutaxassis. O'ziga xos marinad va pishirish usullari bilan tanilgan.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Shashlik</span>
+                                <span class="skill-badge">Grill</span>
+                                <span class="skill-badge">Marinadlar</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Service Staff -->
+        <div class="team-category">
+            <h3 class="category-title"><i class="fas fa-concierge-bell me-2"></i>Xizmat Ko'rsatish Xodimlari</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="manager">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?manager,restaurant" alt="Restoran Menejeri" class="member-img">
+                            <span class="member-badge">Menejer</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Nodira Alimova</h4>
+                            <div class="member-position">
+                                <i class="fas fa-user-tie"></i> Restoran Menejeri
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 10 yillik tajriba
+                            </div>
+                            <p class="member-description">Mijozlarga xizmat ko'rsatish bo'yicha mutaxassis. Mehmonlarning ehtiyojlarini tushunish va ularni qondirishda ustunlik qiladi.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Menejment</span>
+                                <span class="skill-badge">Mijozlar bilan ishlash</span>
+                                <span class="skill-badge">Tashkilot</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="waiter1">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?waiter,restaurant" alt="Bosh Ofitsiant" class="member-img">
+                            <span class="member-badge">Bosh Ofitsiant</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Javohir Ismoilov</h4>
+                            <div class="member-position">
+                                <i class="fas fa-wine-glass-alt"></i> Bosh Ofitsiant
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 7 yillik tajriba
+                            </div>
+                            <p class="member-description">Vino va ichimliklar bo'yicha mutaxassis. Mehmonlarga taom va ichimliklar kombinatsiyasini tavsiya qilishda tajribali.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Vino bilimi</span>
+                                <span class="skill-badge">Xizmat ko'rsatish</span>
+                                <span class="skill-badge">Kommunikatsiya</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="waiter2">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?waitress,restaurant" alt="Ofitsiant" class="member-img">
+                            <span class="member-badge">Ofitsiant</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Madina Yusupova</h4>
+                            <div class="member-position">
+                                <i class="fas fa-concierge-bell"></i> Ofitsiant
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 4 yillik tajriba
+                            </div>
+                            <p class="member-description">Doim tabassumli va mehmondo'st xizmatchi. Mehmonlarning xohish-istaklarini darhol qondirishga qodir.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Tezkorlik</span>
+                                <span class="skill-badge">Diqqat</span>
+                                <span class="skill-badge">Mehmondo'stlik</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Staff -->
+        <div class="team-category">
+            <h3 class="category-title"><i class="fas fa-users-cog me-2"></i>Qo'llab-quvvatlovchi Xodimlar</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="barman">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?bartender,bar" alt="Barmen" class="member-img">
+                            <span class="member-badge">Barmen</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Shohruh Qodirov</h4>
+                            <div class="member-position">
+                                <i class="fas fa-cocktail"></i> Barmen
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 6 yillik tajriba
+                            </div>
+                            <p class="member-description">Cocktail va alkogolsiz ichimliklar bo'yicha mutaxassis. O'ziga xos ichimliklar yaratishda mahoratli.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Cocktaillar</span>
+                                <span class="skill-badge">Ichimliklar</span>
+                                <span class="skill-badge">Ijodkorlik</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="cleaner">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?cleaner,restaurant" alt="Tozalovchi" class="member-img">
+                            <span class="member-badge">Tozalovchi</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Ziyoda Rahimova</h4>
+                            <div class="member-position">
+                                <i class="fas fa-broom"></i> Tozalovchi
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 5 yillik tajriba
+                            </div>
+                            <p class="member-description">Gigiena va tozalik me'yorlarini qat'iy saqlovchi. Restoranni har doim yaltiroq va ozoda saqlaydi.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Tozalik</span>
+                                <span class="skill-badge">Gigiena</span>
+                                <span class="skill-badge">Tartib-intizom</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="team-member-card" data-member="security">
+                        <div class="member-img-container">
+                            <img src="https://source.unsplash.com/random/400x500/?security,guard" alt="Qorovul" class="member-img">
+                            <span class="member-badge">Xavfsizlik</span>
+                        </div>
+                        <div class="member-content">
+                            <h4 class="member-name">Temur Safarov</h4>
+                            <div class="member-position">
+                                <i class="fas fa-shield-alt"></i> Xavfsizlik Xodimi
+                            </div>
+                            <div class="member-experience">
+                                <i class="fas fa-calendar-alt"></i> 8 yillik tajriba
+                            </div>
+                            <p class="member-description">Mehmonlar va xodimlarning xavfsizligini ta'minlovchi. Har qanday vaziyatda sokin va halol qaror qabul qiladi.</p>
+                            <div class="member-skills">
+                                <span class="skill-badge">Xavfsizlik</span>
+                                <span class="skill-badge">Kuzatuv</span>
+                                <span class="skill-badge">Muloqot</span>
+                            </div>
+                            <div class="member-contact">
+                                <a href="#" class="contact-link">
+                                    <i class="fab fa-telegram"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="#" class="contact-link">
+                                    <i class="fas fa-phone"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chef Specialties Section -->
+        <section class="specialty-section">
+            <h2 class="section-title">Oshpazlar Ixtisosliklari</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="specialty-item">
+                        <div class="specialty-icon">
+                            <i class="fas fa-utensil-spoon"></i>
+                        </div>
+                        <h4 class="specialty-title">An'anaviy Taomlar</h4>
+                        <p class="specialty-description">O'zbekistonning barcha mintaqalaridan kelgan an'anaviy retseptlar</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="specialty-item">
+                        <div class="specialty-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h4 class="specialty-title">Grill Taomlar</h4>
+                        <p class="specialty-description">Maxsus marinadlar va pishirish usullari bilan grill taomlar</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="specialty-item">
+                        <div class="specialty-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h4 class="specialty-title">Vegetarian Taomlar</h4>
+                        <p class="specialty-description">Vegetarianlar uchun maxsus tayyorlangan mazali taomlar</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="specialty-item">
+                        <div class="specialty-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h4 class="specialty-title">Bayramona Taomlar</h4>
+                        <p class="specialty-description">Bayramlar va maxsus tadbirlar uchun taomlar tayyorlash</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Statistics -->
+        <section class="stats-section">
+            <h2 class="section-title" style="color: white;">Jamoa Statistikasi</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <div class="stat

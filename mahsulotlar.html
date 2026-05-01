@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar - Jamshid Restorani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #fca311;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #334155;
+            background-color: #f1f5f9;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #2c2c2c 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-size: 1.1rem;
+            color: white !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link.active {
+            color: var(--primary-color) !important;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(139, 0, 0, 0.8)), url('https://source.unsplash.com/1600x400/?ingredients,fresh');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Products Section Styles */
+        .products-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+
+        .product-category {
+            margin-bottom: 70px;
+        }
+
+        .category-title {
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+
+        .category-title::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: -3px;
+            left: 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-img-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .product-origin {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-origin i {
+            font-size: 1rem;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .product-quality {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quality-badge {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .quality-badge.organic {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .quality-badge.fresh {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .quality-badge.local {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+        /* Suppliers Section */
+        .suppliers-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .supplier-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .supplier-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .supplier-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .supplier-name {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .supplier-region {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Quality Standards */
+        .quality-standards {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .quality-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .quality-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+            transition: var(--transition);
+        }
+
+        .quality-item:hover .quality-icon {
+            background: var(--secondary-color);
+            transform: rotateY(180deg);
+        }
+
+        .quality-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        .quality-description {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Back to Home Button */
+        .back-to-home {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .back-to-home:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .product-card {
+                margin-bottom: 20px;
+            }
+            
+            .quality-item {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Jamshid Restorani
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="buyurtma.html">Buyurtmalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menyu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hodimlar.html">Xodimlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="mahsulotlar.html">Mahsulotlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bog'lanish.html">Bog'lanish</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Bizning Mahsulotlarimiz</h1>
+            <p class="lead">Faqat tabiiy, sifatli va yangi mahsulotlardan foydalanamiz</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Introduction -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title">Sifat Kafolati</h2>
+                <p class="lead">Bizning restoranimizda har bir taom faqat eng yaxshi, tabiiy va yangi ingredientlardan tayyorlanadi. Har bir mahsulot sifat nazoratidan o'tkaziladi.</p>
+            </div>
+        </div>
+
+        <!-- Meat Products -->
+        <div class="product-category">
+            <h3 class="category-title"><i class="fas fa-drumstick-bite me-2"></i>Go'sht Mahsulotlari</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="qoy.jpg" alt="Qo'y Go'shti" class="product-img">
+                            <span class="product-badge organic">Organik</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Qo'y Go'shti</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Samarqand viloyati
+                            </div>
+                            <p class="product-description">Tabiiy o'tlab boqilgan qo'y go'shti. Yog' va go'sht nisbati optimal, yumshoq va mazali.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="gosht.webp" alt="Mol Go'shti" class="product-img">
+                            <span class="product-badge fresh">Yangi</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Mol Go'shti</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Jizzax viloyati
+                            </div>
+                            <p class="product-description">Yosh mol go'shti, tanlangan qismlari. Kam yog'li, ozuqa moddalariga boy.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-snowflake"></i> Yangi muzlatilgan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="tovuq.jpg" alt="Tovuq Go'shti" class="product-img">
+                            <span class="product-badge organic">Organik</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Tovuq Go'shti</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Toshkent viloyati
+                            </div>
+                            <p class="product-description">Boqma tovuq go'shti, antibiotiksiz boqilgan. Yumshoq to'qimali, vitaminlarga boy.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vegetables -->
+        <div class="product-category">
+            <h3 class="category-title"><i class="fas fa-carrot me-2"></i>Sabzavotlar</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="gashir.webp" alt="Sabzi" class="product-img">
+                            <span class="product-badge local">Mahalliy</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Sabzi</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Surxondaryo viloyati
+                            </div>
+                            <p class="product-description">Shirin, qizil sabzilar. Karotinga boy, tabiiy shaklda yetishtirilgan.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-sun"></i> Yangi yig'ib olingan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="piyoz.webp" alt="Piyoz" class="product-img">
+                            <span class="product-badge local">Mahalliy</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Oq Piyoz</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Andijon viloyati
+                            </div>
+                            <p class="product-description">O'zbekistonning mashhur oq piyozi. O'tkir va xushbo'y, oqsonga boy.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-sun"></i> Yangi yig'ib olingan
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="qatoshka.jpg" alt="Kartoshka" class="product-img">
+                            <span class="product-badge local">Mahalliy</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Kartoshka</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Farg'ona viloyati
+                            </div>
+                            <p class="product-description">Ichag'ida oq, yirik kartoshkalar. Kraxmalga boy, pishganda bo'laklanmaydi.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spices and Herbs -->
+        <div class="product-category">
+            <h3 class="category-title"><i class="fas fa-seedling me-2"></i>Ziravorlar va Dorivor O'tlar</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="zira.jpg" alt="Zira" class="product-img">
+                            <span class="product-badge organic">Organik</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Zira (Kashmir zira)</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Hindiston
+                            </div>
+                            <p class="product-description">Hindistonning Kashmir viloyatidan olib kelingan yuqori sifatli zira. O'ziga xos xushbo'yligi bilan ajralib turadi.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="kashnich.webp" alt="Kashnich" class="product-img">
+                            <span class="product-badge fresh">Yangi</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Kashnich</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> O'zbekiston
+                            </div>
+                            <p class="product-description">Har kuni yangi yig'ib olingan kashnich barglari. Vitaminlarga boy, ta'mni boyitadi.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-sun"></i> Yangi
+                                    </span>
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="zafaron.jpg" alt="Zafaron" class="product-img">
+                            <span class="product-badge organic">Organik</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Zafaron</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Eron
+                            </div>
+                            <p class="product-description">Eronning eng yaxshi zafaroni. Har bir grammi 150 ta gulchambaridan olinadi.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge">
+                                        <i class="fas fa-star"></i> Premium
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dairy Products -->
+        <div class="product-category">
+            <h3 class="category-title"><i class="fas fa-cheese me-2"></i>Sut Mahsulotlari</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="sut.jpg" alt="Sut" class="product-img">
+                            <span class="product-badge fresh">Yangi</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Tabiiy Sut</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Toshkent viloyati
+                            </div>
+                            <p class="product-description">Har kuni yangi sog'ilgan sigir sut. Konservantlar va qo'shimchalar yo'q.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-tint"></i> Har kuni yangi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="qatiq.jpg" alt="Qatiq" class="product-img">
+                            <span class="product-badge local">Mahalliy</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Qatiq</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Qashqadaryo viloyati
+                            </div>
+                            <p class="product-description">An'anaviy usulda tayyorlangan qatiq. Probiotiklarga boy, sog'liq uchun foydali.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                    <span class="quality-badge fresh">
+                                        <i class="fas fa-tint"></i> Har kuni yangi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            <img src="sariyog.jpg" alt="Sariyog'" class="product-img">
+                            <span class="product-badge organic">Organik</span>
+                        </div>
+                        <div class="product-content">
+                            <h4 class="product-name">Sariyog'</h4>
+                            <div class="product-origin">
+                                <i class="fas fa-map-marker-alt"></i> Namangan viloyati
+                            </div>
+                            <p class="product-description">Tabiiy sigir yog'idan tayyorlangan sariyog'. O'ziga xos sariq rangi va ta'mi.</p>
+                            <div class="product-details">
+                                <div class="product-quality">
+                                    <span class="quality-badge organic">
+                                        <i class="fas fa-leaf"></i> Organik
+                                    </span>
+                                    <span class="quality-badge local">
+                                        <i class="fas fa-home"></i> Mahalliy
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quality Standards Section -->
+        <section class="quality-standards">
+            <h2 class="section-title">Sifat Standartlari</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="quality-item">
+                        <div class="quality-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h4 class="quality-title">Sertifikatlangan</h4>
+                        <p class="quality-description">Barcha mahsulotlar sertifikatlarga ega</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quality-item">
+                        <div class="quality-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4 class="quality-title">Yangi mahsulot</h4>
+                        <p class="quality-description">Har kuni yangi yig'ib olingan mahsulotlar</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quality-item">
+                        <div class="quality-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4 class="quality-title">Organik</h4>
+                        <p class="quality-description">Kimyoviy moddalarsiz yetishtirilgan</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="quality-item">
+                        <div class="quality-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h4 class="quality-title">Tez yetkazish</h4>
+                        <p class="quality-description">Hosil yig'ilgandan so'ng tez yetkazib berish</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Suppliers Section -->
+        <section class="suppliers-section">
+            <h2 class="section-title">Bizning Hamkorlarimiz</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="supplier-card">
+                        <div class="supplier-icon">
+                            <i class="fas fa-tractor"></i>
+                        </div>
+                        <h4 class="supplier-name">"Yashil Dalalar" Fermer Xo'jaligi</h4>
+                        <p class="supplier-region">Toshkent viloyati</p>
+                        <p class="text-muted">Sabzavotlar va mevalar yetkazib beruvchi</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="supplier-card">
+                        <div class="supplier-icon">
+                            <i class="fas fa-cow"></i>
+                        </div>
+                        <h4 class="supplier-name">"Oq O'tlar" Chorvachilik Fermasi</h4>
+                        <p class="supplier-region">Samarqand viloyati</p>
+                        <p class="text-muted">Go'sht va sut mahsulotlari yetkazib beruvchi</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="supplier-card">
+                        <div class="supplier-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4 class="supplier-name">"Shifo O'tlari" Ziravorlar Fermasi</h4>
+                        <p class="supplier-region">Farg'ona viloyati</p>
+                        <p class="text-muted">Ziravorlar va dorivor o'tlar yetkazib beruvchi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Jamshid Restorani</h5>
+                    <p>Sifatli mahsulotlar - mazali taomlar kafolati!</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Ish vaqti</h5>
+                    <p>Dushanba-Juma: 9:00 - 23:00</p>
+                    <p>Shanba: 10:00 - 00:00</p>
+                    <p>Yakshanba: 10:00 - 22:00</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Kontaktlar</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Toshkent, Yunusobod</p>
+                    <p><i class="fas fa-phone me-2"></i> +998 90 123 45 67</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@jamshidrestoran.uz</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #444;">
+            <p class="text-center mb-0">&copy; 2023 Jamshid Restorani. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Home Button -->
+    <a href="index.html" class="back-to-home">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add active class to current page nav item
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if(link.href === window.location.href) {
+                link.classList.add('active');
+            }
+        });
+
+        // Product card hover effects
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

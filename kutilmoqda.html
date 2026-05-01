@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kutilayotgan Buyurtmalar - Jamshid Restorani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #fca311;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #334155;
+            background-color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #2c2c2c 100%);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link {
+            font-size: 1.1rem;
+            color: white !important;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 26, 26, 0.85), rgba(139, 0, 0, 0.8)), url('https://source.unsplash.com/1600x400/?clock,restaurant');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 20px 0 30px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .order-status-banner {
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 0 0 15px 0;
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+            padding-top: 20px;
+            border-bottom: 2px dashed #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .order-id {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .order-total {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .order-items {
+            margin-bottom: 25px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .timer-container {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .timer-title {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .countdown {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-variant-numeric: tabular-nums;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .countdown span {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-width: 80px;
+        }
+
+        .time-separator {
+            color: #cbd5e1;
+        }
+
+        .progress-container {
+            margin-top: 20px;
+            background: #e2e8f0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            width: 100%;
+            transition: width 1s linear;
+        }
+
+        .no-orders {
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .no-orders i {
+            font-size: 4rem;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .btn-order-now {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 20px;
+            transition: var(--transition);
+        }
+
+        .btn-order-now:hover {
+            background: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: auto;
+        }
+
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-utensils me-2"></i>Jamshid Restorani
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="buyurtma.html">Buyurtmalar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="kutilmoqda.html" style="color: var(--primary-color) !important; font-weight: bold;">Holat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="menu.html">Menyu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="hodimlar.html">Xodimlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mahsulotlar.html">Mahsulotlar</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="bog'lanish.html">Bog'lanish</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Buyurtma Holati</h1>
+            <p class="lead">Sizning mazali taomlaringiz tayyorlanmoqda</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5 flex-grow-1">
+        <div id="ordersContainer">
+            <!-- Orders will be generated here by JS -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>Jamshid Restorani</h5>
+                    <p>Mazali taomlar va mehmondo'stlik bizning kafolatimizdir!</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Ish vaqti</h5>
+                    <p>Dushanba-Juma: 9:00 - 23:00</p>
+                    <p>Shanba-Yakshanba: 10:00 - 00:00</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Kontaktlar</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> Toshkent, Yunusobod tumani</p>
+                    <p><i class="fas fa-phone me-2"></i> +998 90 123 45 67</p>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #444;">
+            <p class="text-center mb-0">&copy; 2026 Jamshid Restorani. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function renderOrders() {
+            const container = document.getElementById('ordersContainer');
+            let myOrders = JSON.parse(localStorage.getItem('myOrders')) || [];
+            
+            // Filter out completed ones if we want, but for now show pending
+            myOrders = myOrders.filter(o => o.status === 'pending');
+
+            if (myOrders.length === 0) {
+                container.innerHTML = `
+                    <div class="no-orders">
+                        <i class="fas fa-box-open"></i>
+                        <h2>Hozircha buyurtmalar yo'q</h2>
+                        <p class="text-muted">Sizda faol kutilyotgan buyurtmalar mavjud emas.</p>
+                        <a href="menu.html" class="btn-order-now"><i class="fas fa-utensils"></i> Menyu orqali buyurtma berish</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            myOrders.forEach((order, index) => {
+                const orderTime = new Date(order.date);
+                // Expected finish time
+                const finishTime = new Date(orderTime.getTime() + order.prepTime * 60000);
+                
+                let itemsHtml = '';
+                if(order.items && order.items.length > 0) {
+                    order.items.forEach(item => {
+                        itemsHtml += `<div class="order-item">
+                            <span>${item.name} x${item.quantity}</span>
+                            <span class="text-muted">${(item.price * item.quantity).toLocaleString()} so'm</span>
+                        </div>`;
+                    });
+                }
+
+                html += `
+                    <div class="order-card" id="order-card-${index}">
+                        <div class="order-status-banner">
+                            <i class="fas fa-fire"></i> Tayyorlanmoqda
+                        </div>
+                        <div class="order-header">
+                            <div>
+                                <div class="order-id">${order.id}</div>
+                                <small class="text-muted">Buyurtma berildi: ${orderTime.toLocaleTimeString('uz-UZ')}</small>
+                            </div>
+                            <div class="order-total">
+                                Jami: ${order.total}
+                            </div>
+                        </div>
+                        
+                        <div class="order-items">
+                            <h6 class="mb-3">Buyurtma tarkibi:</h6>
+                            ${itemsHtml}
+                        </div>
+
+                        <div class="timer-container">
+                            <div class="timer-title"><i class="fas fa-clock"></i> Qolgan vaqt:</div>
+                            <div class="countdown" id="countdown-${index}">
+                                <span class="minutes">--</span>
+                                <span class="time-separator">:</span>
+                                <span class="seconds">--</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" id="progress-${index}"></div>
+                            </div>
+                            <p class="mt-3 text-muted mb-0"><i class="fas fa-map-marker-alt"></i> Manzil: <strong>${order.address}</strong></p>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            // Start timers
+            myOrders.forEach((order, index) => {
+                startTimer(order, index);
+            });
+        }
+
+        function startTimer(order, index) {
+            const finishTime = new Date(order.date + order.prepTime * 60000).getTime();
+            const totalDuration = order.prepTime * 60000;
+            
+            const timerInterval = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = finishTime - now;
+
+                const countdownEl = document.getElementById(`countdown-${index}`);
+                const progressEl = document.getElementById(`progress-${index}`);
+                const cardEl = document.getElementById(`order-card-${index}`);
+
+                if (!countdownEl) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                if (distance <= 0) {
+                    clearInterval(timerInterval);
+                    countdownEl.innerHTML = '<span style="font-size: 1.5rem; color: #10b981; width: 100%;">Mijozga jo\'natildi / Tayyor!</span>';
+                    progressEl.style.width = '0%';
+                    progressEl.style.background = '#10b981';
+                    
+                    const banner = cardEl.querySelector('.order-status-banner');
+                    banner.innerHTML = '<i class="fas fa-check-circle"></i> Tayyor';
+                    banner.style.background = '#10b981';
+                    
+                    // Option to mark as done in localStorage could be added here
+                    return;
+                }
+
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                countdownEl.querySelector('.minutes').innerText = minutes.toString().padStart(2, '0');
+                countdownEl.querySelector('.seconds').innerText = seconds.toString().padStart(2, '0');
+
+                // Progress calculation (starts from 100% goes to 0%)
+                const progressPercent = (distance / totalDuration) * 100;
+                progressEl.style.width = progressPercent + '%';
+
+            }, 1000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', renderOrders);
+    </script>
+</body>
+</html>

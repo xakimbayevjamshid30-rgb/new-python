@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Jamshid Restorani</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Chart.js for beautiful charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #fca311;
+            --dark-color: #0f172a;
+            --bg-color: #f1f5f9;
+            --sidebar-width: 250px;
+        }
+
+        body {
+            font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: linear-gradient(180deg, var(--dark-color) 0%, #2c2c2c 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            color: white;
+            padding-top: 20px;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-brand {
+            text-align: center;
+            padding: 10px 0 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-brand i {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.7);
+            padding: 15px 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link i {
+            width: 30px;
+            font-size: 1.2rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color);
+            background: rgba(255,255,255,0.05);
+            border-left-color: var(--primary-color);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        /* Top Header */
+        .top-header {
+            background: white;
+            padding: 15px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Dashboard Cards */
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card:nth-child(2) { border-bottom-color: #2ecc71; }
+        .stat-card:nth-child(3) { border-bottom-color: #e74c3c; }
+        .stat-card:nth-child(4) { border-bottom-color: #3498db; }
+
+        .stat-info h3 {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-info h2 {
+            color: var(--dark-color);
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        /* Charts & Tables Area */
+        .dashboard-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: var(--dark-color);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table th {
+            color: #666;
+            font-weight: 600;
+            border-top: none;
+        }
+
+        .table td {
+            vertical-align: middle;
+        }
+
+        .badge-status {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-preparing { background: #cce5ff; color: #004085; }
+        .status-ready { background: #d4edda; color: #155724; }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-brand">
+            <i class="fas fa-crown"></i>
+            <h4>Jamshid Admin</h4>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="admin.html"><i class="fas fa-home"></i> Boshqaruv Paneli</a>
+            <a class="nav-link" href="buyurtma.html"><i class="fas fa-shopping-bag"></i> Mijozlar buyurtmasi</a>
+            <a class="nav-link" href="menu.html"><i class="fas fa-utensils"></i> Sayt Menyusi</a>
+            <a class="nav-link" href="hodimlar.html"><i class="fas fa-users"></i> Xodimlar ruyxati</a>
+            <a class="nav-link" href="mahsulotlar.html"><i class="fas fa-box-open"></i> Mahsulotlar / Ombor</a>
+            <a class="nav-link" href="bog'lanish.html"><i class="fas fa-envelope"></i> Xabarlar</a>
+            <a class="nav-link mt-5 text-danger" href="index.html" onclick="localStorage.clear()"><i class="fas fa-sign-out-alt"></i> Tizimdan chiqish</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="top-header fade-in">
+            <div>
+                <h4 class="mb-0">Xush kelibsiz, Jamshid Karimov!</h4>
+                <small class="text-muted" id="currentDate"></small>
+            </div>
+            <div class="user-profile">
+                <div class="dropdown">
+                    <button class="btn btn-light position-relative" type="button">
+                        <i class="fas fa-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            3
+                        </span>
+                    </button>
+                </div>
+                <div class="user-avatar">JK</div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                    <div class="stat-info">
+                        <h3>Bugungi Tushum</h3>
+                        <h2>4.2M</h2>
+                    </div>
+                    <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="stat-info">
+                        <h3>Yangi Buyurtmalar</h3>
+                        <h2>48</h2>
+                    </div>
+                    <div class="stat-icon" style="color:#2ecc71; background:rgba(46, 204, 113, 0.1);"><i class="fas fa-shopping-cart"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card fade-in" style="animation-delay: 0.3s;">
+                    <div class="stat-info">
+                        <h3>Bekor Qilingan</h3>
+                        <h2>2</h2>
+                    </div>
+                    <div class="stat-icon" style="color:#e74c3c; background:rgba(231, 76, 60, 0.1);"><i class="fas fa-times-circle"></i></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="stat-info">
+                        <h3>Mijozlar</h3>
+                        <h2>1,250</h2>
+                    </div>
+                    <div class="stat-icon" style="color:#3498db; background:rgba(52, 152, 219, 0.1);"><i class="fas fa-users"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Chart -->
+            <div class="col-md-8">
+                <div class="dashboard-section fade-in" style="animation-delay: 0.5s;">
+                    <div class="section-title">
+                        <span>Haftalik Tushum Grafikasi</span>
+                        <select class="form-select w-auto"><option>Bu hafta</option></select>
+                    </div>
+                    <canvas id="revenueChart" height="100"></canvas>
+                </div>
+            </div>
+
+            <!-- Best Sellers -->
+            <div class="col-md-4">
+                <div class="dashboard-section fade-in" style="animation-delay: 0.6s; height: 100%;">
+                    <div class="section-title">Eng Ko'p Sotilganlar</div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="besh.png" width="40" height="40" class="rounded-circle" style="object-fit:cover;">
+                                <div>
+                                    <h6 class="mb-0">Osh (Palov)</h6>
+                                    <small class="text-muted">145 marta</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold">6.5M so'm</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="image.png" width="40" height="40" class="rounded-circle" style="object-fit:cover;">
+                                <div>
+                                    <h6 class="mb-0">Qiyma Shashlik</h6>
+                                    <small class="text-muted">120 marta</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold">4.2M so'm</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-2">
+                            <div class="d-flex align-items-center gap-3">
+                                <img src="bir.png" width="40" height="40" class="rounded-circle" style="object-fit:cover;">
+                                <div>
+                                    <h6 class="mb-0">Manti</h6>
+                                    <small class="text-muted">95 marta</small>
+                                </div>
+                            </div>
+                            <span class="fw-bold">2.8M so'm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Orders Table -->
+        <div class="dashboard-section fade-in" style="animation-delay: 0.7s;">
+            <div class="section-title">
+                <span>So'nggi Buyurtmalar</span>
+                <button class="btn btn-sm btn-outline-primary">Barchasini ko'rish</button>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Buyurtma ID</th>
+                            <th>Mijoz</th>
+                            <th>Manzil</th>
+                            <th>Summa</th>
+                            <th>To'lov Turi</th>
+                            <th>Holati</th>
+                            <th>Amal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#BYR-1025</td>
+                            <td>Alisher Uzoqov<br><small class="text-muted">+998901112233</small></td>
+                            <td>Yunusobod, 4-kvartal</td>
+                            <td>125,000 so'm</td>
+                            <td><i class="fas fa-credit-card text-primary me-2"></i>Payme</td>
+                            <td><span class="badge-status status-pending">Kutilyapti</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-success"><i class="fas fa-check"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BYR-1024</td>
+                            <td>Dilshod Karimov<br><small class="text-muted">+998934445566</small></td>
+                            <td>Chilonzor, 12-kvartal</td>
+                            <td>85,000 so'm</td>
+                            <td><i class="fas fa-money-bill-wave text-success me-2"></i>Naqd pul</td>
+                            <td><span class="badge-status status-preparing">Tayyorlanmoqda</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-primary"><i class="fas fa-motorcycle"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#BYR-1023</td>
+                            <td>Zarina Umarova<br><small class="text-muted">+998977778899</small></td>
+                            <td>Mirzo Ulug'bek, Markaz-1</td>
+                            <td>210,000 so'm</td>
+                            <td><i class="fas fa-credit-card text-info me-2"></i>Click</td>
+                            <td><span class="badge-status status-ready">Yetkazildi</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-secondary" disabled><i class="fas fa-check-double"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Check Login
+        if(localStorage.getItem('userRole') !== 'admin') {
+            window.location.href = 'login.html';
+        }
+
+        // Set Date
+        const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').innerText = new Date().toLocaleDateString('uz-UZ', dateOptions);
+
+        // Chart.js Setup
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba', 'Yakshanba'],
+                datasets: [{
+                    label: 'Tushum (mln so\'m)',
+                    data: [2.1, 2.5, 2.3, 3.2, 4.5, 5.8, 4.2],
+                    borderColor: '#d4af37',
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { borderDash: [5, 5] }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

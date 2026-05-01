@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark-theme">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savatcha | Jamshid Restorani</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --secondary: #fca311;
+            --dark-color: #0f172a;
+            --darker-bg: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            background-color: var(--darker-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Glassmorphism Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.9);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { color: var(--text-main); text-decoration: none; font-weight: 500; font-size: 1.1rem; }
+        .nav-links a:hover { color: var(--primary); }
+
+        .order-section {
+            padding: 120px 5% 50px;
+            flex: 1;
+        }
+
+        .section-header { text-align: center; margin-bottom: 40px; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+
+        .order-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-muted); }
+        .form-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 12px 15px;
+            border-radius: 10px;
+            width: 100%;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); }
+
+        .cart-summary {
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--glass-border);
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-align: right;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid var(--glass-border);
+        }
+
+        .order-btn {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        .clear-cart-btn {
+            background: transparent;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .clear-cart-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        footer {
+            background: var(--dark-color);
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 1px solid var(--glass-border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> Jamshid
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy</a></li>
+            <li><a href="index.html#menu">Menyu</a></li>
+        </ul>
+    </nav>
+
+    <section class="order-section">
+        <div class="section-header">
+            <h2>Sizning Savatchangiz</h2>
+            <p style="color: var(--text-muted);">Tanlangan taomlarni ko'rib chiqing va buyurtmani tasdiqlang</p>
+        </div>
+        
+        <div class="order-container">
+            <button class="clear-cart-btn" id="clearCartBtn" style="display: none;" onclick="clearCart()">
+                <i class="fas fa-trash"></i> Savatchani tozalash
+            </button>
+            <div class="cart-summary" id="cartSummary">
+                <p class="text-center" style="color: var(--text-muted);">Savatingiz bo'sh.</p>
+            </div>
+            
+            <form id="orderForm" style="display: none;">
+                <div class="form-group">
+                    <label>Ismingiz *</label>
+                    <input type="text" class="form-control" id="orderName" required placeholder="Ism familiyangiz">
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqamingiz *</label>
+                    <input type="tel" class="form-control" id="orderPhone" required placeholder="+998 90 123 45 67">
+                </div>
+                <div class="form-group">
+                    <label>Manzil *</label>
+                    <input type="text" class="form-control" id="orderAddress" required placeholder="To'liq manzilingiz (Yoki olib ketish)">
+                </div>
+                <button type="submit" class="order-btn" id="submitOrderBtn">
+                    <i class="fas fa-check"></i> Tasdiqlash va Yuborish
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p style="color: var(--text-muted);">&copy; 2026 Jamshid Restorani. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        let cartItems = JSON.parse(localStorage.getItem('myCart')) || [];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+        });
+
+        function renderCart() {
+            const summary = document.getElementById('cartSummary');
+            const form = document.getElementById('orderForm');
+            const clearBtn = document.getElementById('clearCartBtn');
+            
+            if (cartItems.length === 0) {
+                summary.innerHTML = `
+                    <div style="text-align:center; padding: 30px;">
+                        <i class="fas fa-shopping-basket fa-3x" style="color: var(--text-muted); margin-bottom: 15px;"></i>
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">Savatingiz bo'sh.</p>
+                        <a href="index.html#menu" style="color: var(--primary); text-decoration: none; display: inline-block; margin-top: 15px;">
+                            Orqaga qaytish va taom tanlash
+                        </a>
+                    </div>
+                `;
+                form.style.display = 'none';
+                clearBtn.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            
+            cartItems.forEach((item, index) => {
+                const sub = item.price * item.quantity;
+                total += sub;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong> 
+                            <span style="color: var(--text-muted); margin-left: 10px;">x${item.quantity}</span>
+                        </div>
+                        <div>
+                            <span>${sub.toLocaleString()} UZS</span>
+                            <button onclick="removeItem(${index})" style="background: none; border: none; color: #ef4444; cursor: pointer; margin-left: 15px;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `<div class="cart-total">Jami: ${total.toLocaleString()} UZS</div>`;
+            summary.innerHTML = html;
+            form.style.display = 'block';
+            clearBtn.style.display = 'inline-block';
+            form.dataset.total = total;
+        }
+
+        function removeItem(index) {
+            cartItems.splice(index, 1);
+            localStorage.setItem('myCart', JSON.stringify(cartItems));
+            renderCart();
+        }
+
+        function clearCart() {
+            if(confirm("Savatchadagi barcha taomlarni o'chirmoqchimisiz?")) {
+                cartItems = [];
+                localStorage.removeItem('myCart');
+                renderCart();
+            }
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const phoneVal = document.getElementById('orderPhone').value.trim();
+            const phoneRegex = /^(\+)?998\d{9}$|^\d{9}$|^\+?\d{9,15}$/; 
+            if (!phoneRegex.test(phoneVal.replace(/\s/g, ''))) {
+                alert("Telefon raqami xato kiritildi! Iltimos, to'g'ri kiriting (Masalan: +998901234567)");
+                return;
+            }
+
+            const btn = document.getElementById('submitOrderBtn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Yuborilmoqda...';
+
+            const orderId = '#BYR-' + Math.floor(Math.random() * 9000 + 1000);
+            const prepTime = Math.floor(Math.random() * 20) + 15;
+            
+            const newOrder = {
+                id: orderId,
+                date: new Date().getTime(),
+                items: cartItems,
+                total: document.getElementById('orderForm').dataset.total + " UZS",
+                status: 'pending',
+                prepTime: prepTime,
+                name: document.getElementById('orderName').value,
+                phone: phoneVal,
+                address: document.getElementById('orderAddress').value
+            };
+            
+            let myOrders = JSON.parse(localStorage.getItem('myOrders')) || [];
+            myOrders.push(newOrder);
+            localStorage.setItem('myOrders', JSON.stringify(myOrders));
+            
+            let allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+            allOrders.push(newOrder);
+            localStorage.setItem('allOrders', JSON.stringify(allOrders));
+
+            // Clear cart
+            localStorage.removeItem('myCart');
+
+            setTimeout(() => {
+                window.location.href = 'kutilmoqda.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
